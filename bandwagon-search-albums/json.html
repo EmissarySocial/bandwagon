@@ -5,7 +5,7 @@
 
 {{- $streams := .Streams.Top600.ByPublishDate.Reverse -}}
 {{- $streams := $streams.Where "templateId" "bandwagon-album" -}}
-{{- $streams := $streams.WhereIN "syndication.values" $syndicationSlice -}}
+{{- $streams := $streams.WhereIN "syndication" $syndicationSlice -}}
 {{- $streams := $streams.Slice -}}
 
 {
