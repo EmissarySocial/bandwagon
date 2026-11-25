@@ -74,9 +74,9 @@ Funkwhale 2.0 validates the `artist_credit` embedded in an album, then discards 
 
 Two idioms in those rules are not optional. The credit starts as a whole object (`{target:"artist_credit.0", value:{…}}` in `socialRules`, `{target:"", value:{…}}` as the first rule in the action), because `joinphrase:""` and `index:0` written one field at a time beneath a typed property are dropped, and Funkwhale 2.0 fails without `joinphrase`. And list items beneath a typed array are written by index, so the action's `@context` is two rules.
 
-## A published Stream is unpublished before it is deleted
+## Deleting a Stream tells its followers, with no step before it
 
-Emissary's `delete` step sends no ActivityPub activity, so a template that federates must run `{do:"unpublish", outbox:true}` before `{do:"delete"}`, as `bandwagon-event` and `bandwagon-news` do. `bandwagon-album` does not yet unpublish itself before deleting (BUG-257).
+Emissary's `delete` step queues the outbox task, which sends a Delete for any Stream that followers hold, and for each child deleted with it. So a template no longer runs `unpublish` before `delete`, and neither step takes an `outbox` attribute: a state's `outbox` flag decides what followers are sent (emissary-specs PUBLICATION). `bandwagon-event` and `bandwagon-news` still unpublish first, which is harmless, and `bandwagon-album` and `bandwagon-song` do not (BUG-257).
 
 ## A profile field's format is enforced, and a stored value it refuses blocks every save
 

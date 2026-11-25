@@ -385,11 +385,7 @@
 		delete: {
 			roles: ["author"]
 			steps: [
-				{do:"if", condition:"{{.IsPublished}}", then:[
-					{do:"with-children", steps:[
-						{do:"unpublish", state:"published", outbox:true}
-					]}
-				]}
+				// Deleting the album deletes its songs, and each delete tells followers
 				{do:"delete"}
 				{do:"search-index"}
 				{do:"forward-to", url: "/@{{.AttributedTo.UserID.Hex}}"}
@@ -538,9 +534,9 @@
 						}
 					]}
 					{do:"set-state", state:"published"}
-					{do:"save-and-publish", outbox:"true", republish:true}
+					{do:"save-and-publish", republish:true}
 					{do:"with-children", steps:[
-						{do:"save-and-publish", state:"published", outbox:true}
+						{do:"save-and-publish", state:"published"}
 					]}
 					{do:"search-index"}
 					{do:"make-archive", token:"FULL-ALBUM", depth:1, json:true, attachments:true, metadata: [
@@ -579,9 +575,9 @@
 				{do:"as-modal", steps:[
 					{do:"view-html"}
 					{do:"with-children", steps:[
-						{do:"unpublish", state:"default", outbox:true}
+						{do:"unpublish", state:"default"}
 					]}
-					{do:"unpublish", state:"default", outbox:"true"}
+					{do:"unpublish", state:"default"}
 					{do:"search-index"}
 					{do:"delete-archive", token:"FULL-ALBUM"}
 					{do:"refresh-page"}

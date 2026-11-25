@@ -151,7 +151,7 @@
 				{do:"upload-attachments", category:"image", fieldname:"data.bannerUrl", download-path:"data.bannerUrl", rules:{}}
 				{do:"upload-attachments", category:"flyer", fieldname:"data.flyerUrl", download-path:"data.flyerUrl", rules:{}}
 				
-				{do:"save", outbox:"true"}
+				{do:"save"}
 				{do:"forward-to", url:"/{{.StreamID}}"}
 			]
 		}
@@ -272,7 +272,7 @@
 			steps: [
 				{do:"as-modal", steps:[
 					{do:"set-circle-sharing", title:"Publish This Event", message:"Who is allowed to see this event when you publish it?", button:"Publish Event", role:"viewer"}
-					{do:"save-and-publish", state:"published", outbox:"true"}
+					{do:"save-and-publish", state:"published"}
 					{do:"search-index"}
 					{do:"refresh-page"}
 				]}
@@ -283,7 +283,7 @@
 			roles: ["author"]
 			steps: [
 				{do:"as-confirmation", title:"Un-Publish this Show?", message:"Un-Publishing this show will hide it everyone online.  You'll still be able to edit and make changes to it, but others will not see it.", submit:"Un-Publish from Website"}
-				{do:"unpublish", state:"default", outbox:"true"}
+				{do:"unpublish", state:"default"}
 				{do:"search-index"}
 				{do:"refresh-page"}
 			]
@@ -298,7 +298,7 @@
 		delete: {
 			roles: ["author"]
 			steps: [
-				{do:"unpublish", state:"default", outbox:"true"}
+				{do:"unpublish", state:"default"}
 				{do:"delete"}
 				{do:"refresh-page"}
 			]

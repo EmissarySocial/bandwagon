@@ -181,9 +181,9 @@
 				{do:"upload-attachments", action:"replace", category:"Audio", fieldname:"data.attachmentId", attachment-path:"data.attachmentId", filename-path:"data.attachmentFilename", accept-type:"audio/*", maximum:1}
 				// RULE: A song federates only while its album is published
 				{do:"if", condition:'{{(.Parent "view").IsPublished}}', then:[
-					{do:"save-and-publish", state:"published", outbox:true}
+					{do:"save-and-publish", state:"published"}
 				], else:[
-					{do:"save-and-publish", state:"default", outbox:false}
+					{do:"save-and-publish", state:"default"}
 				]}
 				{do:"search-index"}
 				{do:"refresh-page"}
@@ -272,9 +272,9 @@
 				{do:"upload-attachments", action:"replace", category:"Audio", fieldname:"data.attachmentId", attachment-path:"data.attachmentId", filename-path:"data.attachmentFilename", accept-type:"audio/*", maximum:1}
 				// RULE: A song federates only while its album is published
 				{do:"if", condition:'{{(.Parent "view").IsPublished}}', then:[
-					{do:"save-and-publish", state:"published", outbox:true}
+					{do:"save-and-publish", state:"published"}
 				], else:[
-					{do:"save-and-publish", state:"default", outbox:false}
+					{do:"save-and-publish", state:"default"}
 				]}
 				{do:"search-index"}
 				{do:"refresh-page"}
@@ -284,10 +284,7 @@
 		delete: {
 			roles: ["author"]
 			steps: [
-				// A published album's followers receive a Delete of the song
-				{do:"if", condition:'{{(.Parent "view").IsPublished}}', then:[
-					{do:"unpublish", state:"published", outbox:true}
-				]}
+				// Deleting a song tells the followers who received it
 				{do:"delete", title:"Delete this Song?"}
 				{do:"refresh-page"}
 			]

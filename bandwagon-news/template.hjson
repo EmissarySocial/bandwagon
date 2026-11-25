@@ -175,7 +175,7 @@
 					{do:"edit-content", field:"content.raw", format:"MARKDOWN"}
 					{do:"if", condition: "{{.IsPublished}}", 
 						then: [
-							{do:"save-and-publish", outbox:true}
+							{do:"save-and-publish"}
 							{do:"search-index"}
 						], 
 						else: [
@@ -211,7 +211,7 @@
 		delete: {
 			roles: ["author"]
 			steps: [
-				{do:"unpublish", state:"default", outbox:"true"}
+				{do:"unpublish", state:"default"}
 				{do:"delete"}
 				{do:"if", condition:"{{.IsFeatured}}", then:[
 					{do:"forward-to", url:"{{.AttributedTo.ProfileURL}}"}
@@ -226,7 +226,7 @@
 			steps: [
 				{do:"as-modal", steps:[
 					{do:"set-circle-sharing", role:"viewer", title:"Publish This News Post", message:"Who is allowed to see this post when you publish it?", button:"Publish Note"}
-					{do:"save-and-publish", state:"published", outbox:"true"}
+					{do:"save-and-publish", state:"published"}
 					{do:"search-index"}
 					{do:"refresh-page"}
 				]}
@@ -237,7 +237,7 @@
 			roles: ["author"]
 			steps: [
 				{do:"as-confirmation", title:"Un-Publish this News?", message:"Un-Publishing this news will hide it everyone online.  You'll still be able to edit and make changes to it, but others will not see it.", submit:"Un-Publish from Website"}
-				{do:"unpublish", state:"default", outbox:"true"}
+				{do:"unpublish", state:"default"}
 				{do:"search-index"}
 				{do:"refresh-page"}
 			]
