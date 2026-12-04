@@ -1,6 +1,6 @@
 # Bandwagon — Notes for AI Agents
 
-Bandwagon is an Emissary template package for musicians, installed onto a running Emissary server through a Git package adapter rather than compiled or deployed on its own. See [README.md](README.md) for the product description and install steps. Every top-level folder is one template whose folder name must equal the `templateId` inside its `template.hjson`, and the `.html` files beside it are the views its actions render.
+Bandwagon is an Emissary template package for musicians, installed onto a running Emissary server through a Git package adapter rather than compiled or deployed on its own. See [README.md](README.md) for the product description and install steps. Every top-level folder is one template, and by convention its folder name equals the `templateId` inside its `template.hjson` (the hjson value is the one Emissary uses), and the `.html` files beside it are the views its actions render.
 
 This file lives at the repo root and is the only place to add notes. Do not create files inside a template folder.
 
@@ -66,7 +66,7 @@ A template's `socialSchema` declares the social-only terms its rules write, such
 
 ## A song federates only while its album is published
 
-`bandwagon-song` publishes to the outbox only when `{{(.Parent "view").IsPublished}}`, and the album's `publish`, `unpublish` and `delete` actions reach each song through `with-children`. A song stays published on the site while its album is a draft, because the album lists only published songs, so the album's `unpublish` and `delete` send each song's Delete with `local:false` instead of unpublishing it. Emissary sends a Create the first time a song reaches the outbox, so a song added while the album was a draft is created, not updated, when the album is published (FUNKWHALE task 1.5).
+`bandwagon-song` has two states. `published` carries the `outbox` flag and is open to visitors, and `default` is visible only to the artist. A song's `create` and `edit` enter `published` only when `{{(.Parent "view").IsPublished}}`, and `default` otherwise. The album's `publish` moves each song to `published` through `with-children`, its `unpublish` moves each one to `default`, and its `delete` deletes them; Emissary sends the Create or Delete that each move calls for. A song added while the album was a draft is created, not updated, when the album is published, because followers hold nothing of it until then (FUNKWHALE task 1.5). Emissary's upgrade 41 moves a song that was never sent, beneath an album that is not published, from `published` to `default`.
 
 ## The album's credit is defined twice, and both copies must change together
 
