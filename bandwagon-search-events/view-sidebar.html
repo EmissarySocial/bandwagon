@@ -16,7 +16,7 @@
 
 <div class="text-xs margin-bottom">
 	<label for="date" class="text-gray">DATE</label>
-	<select id="date" name="date" form="search-form" script="install select(value:'{{$date}}') on change send submit to #search-form">
+	<select id="date" name="date" form="search-form" data-value="{{$date}}" script="install select() on change send submit to #search-form">
 		<option value="next-30-days">Next 30 Days</option>
 		<option value="next-90-days">Next 90 Days</option>
 		<option value="next-365-days">Next Year</option>
