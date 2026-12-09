@@ -452,8 +452,8 @@
 					options: ["endpoint:/@{{.UserID}}/wizard-1", "submit-label:Continue >>", "cancel-button:hide", "has-password:{{.HasPassword}}"]
 				}
 				{do:"set-state", state:"WIZARD-STEP-2"}
-				{do:"save"}
 				{do:"set-password"}
+				{do:"save"}
 				{do:"set-header", name:"HX-Refresh", value:"true"}
 			]
 		}
