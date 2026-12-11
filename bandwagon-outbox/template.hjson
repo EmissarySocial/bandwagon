@@ -70,6 +70,7 @@
 	}
 
 	tagPaths: ["data.tags"]
+	tagUrl: "/artists?q="
 
 	actions: {
 

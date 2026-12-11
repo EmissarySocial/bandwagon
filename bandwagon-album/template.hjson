@@ -141,6 +141,7 @@
 	}
 
 	tagPaths: ["data.tags"]
+	tagUrl: "/albums?q="
 
 	search: {
 		type: "Album"

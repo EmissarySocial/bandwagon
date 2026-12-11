@@ -58,6 +58,7 @@
 	}
 
 	tagPaths: ["summary", "content.html"]
+	tagUrl: "/news?q="
 
 	actions: {
 

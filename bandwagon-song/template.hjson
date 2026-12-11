@@ -109,6 +109,7 @@
 	}
 
 	tagPaths: ["data.tags"]
+	tagUrl: "/tracks?q="
 
 	actions: {
 		create: {
