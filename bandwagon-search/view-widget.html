@@ -8,8 +8,8 @@
 	<form id="search-form" hx-get="/{{.Token}}" hx-indicator="#search-widget">
 		<div id="search-widget" script="install SearchWidget" class="input">
 			<input type="search" id="search-input" autocomplete="off" name="q" value="{{$query}}" placeholder="{{$placeholder}}"/>
-			<button class="primary align-center htmx-request-hide" style="width:3em;" aria-label="Search" id="search-submit">{{icon "search"}}</button>
-			<button class="primary align-center htmx-request-show" style="width:3em;"><span class="spin">{{icon "loading"}}</span></button>
+			<button type="submit" class="primary align-center htmx-request-hide" style="width:3em;" aria-label="Search" id="search-submit">{{icon "search"}}</button>
+			<button type="submit" class="primary align-center htmx-request-show" style="width:3em;"><span class="spin">{{icon "loading"}}</span></button>
 		</div>
 	</form>
 	<form 
