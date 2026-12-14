@@ -46,9 +46,8 @@
 				<div class="media-show-when-paused flex-row flex-align-center">
 					<button class="media-Play primary">{{icon "play-fill"}} Play</button>
 					{{- if .StreamHasPrivileges -}}
-						<a href="/{{.StreamID}}/checkout" class="button outline" target="_blank">
-							<span class="htmx-request-hide">{{icon "star"}}</span>
-							<span class="htmx-request-show"><span class="spin">{{icon "loading"}}</span></span>
+						<a href="/{{.StreamID}}/checkout" class="button outline" target="_blank" rel="noopener noreferrer">
+							{{icon "star"}}
 							{{- $checkoutLabel := first (.Data "checkout label") "Buy Now" -}}
 							{{$checkoutLabel}}
 						</a>
