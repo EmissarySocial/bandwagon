@@ -2,7 +2,7 @@
 
 {{- if ne "" $domainImage -}}
 	<div class="margin-bottom-lg align-center">
-		<a href="/"><img src="{{$domainImage}}" style="max-width:80%; max-height:200px"></a>
+		<a href="/"><img src="{{$domainImage}}" alt="{{.DomainLabel}}" style="max-width:80%; max-height:200px"></a>
 	</div>
 {{- else -}}
 	<h2 class="text-gray margin-top-none margin-bottom-lg"><a href="/">Bandwagon.fm</a></h2>

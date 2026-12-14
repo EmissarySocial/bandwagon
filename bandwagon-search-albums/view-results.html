@@ -69,7 +69,7 @@
 		
 		{{- range $result := $results -}}
 			<a href="{{$result.URL}}" class="album rounded flex-column hover-trigger hover-swell padding-bottom-sm margin-bottom-lg text-plain text-nocolor turboclick">
-				<img src="{{$result.IconURL}}" class="rounded-top square width-100% margin-bottom-xs block" style="background-color:var(--gray30);" aria-hidden="true" loading="lazy">
+				<img src="{{$result.IconURL}}" alt="" class="rounded-top square width-100% margin-bottom-xs block" style="background-color:var(--gray30);" aria-hidden="true" loading="lazy">
 				<div class="padding-sm padding-bottom-none ellipsis bold">{{$result.Name}}</div>
 				<div class="padding-left-sm text-sm text-gray">
 					{{$result.AttributedTo}}
