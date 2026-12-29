@@ -8,7 +8,7 @@
 {{- else -}}
 	<button hx-get="/{{.StreamID}}/checkout" class="outline">
 		<span class="htmx-request-hide">{{icon "star"}}</span>
-		<span class="htmx-request-show"><span class="spin">{{icon "loading"}}</span></span>
+		<span class="htmx-request-show">{{icon "loading"}}</span>
 		{{$checkoutLabel}}
 	</button>
 {{- end -}}
