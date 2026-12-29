@@ -55,7 +55,7 @@
 							{{- end -}}
 
 							{{- if $isMyself -}}
-								<button class="hover-show pos-absolute-top-left text-xs drag-handle">{{icon "drag-handle"}}</button>
+								<button type="button" class="hover-show pos-absolute-top-left text-xs drag-handle">{{icon "drag-handle"}}</button>
 								<button hx-get="/{{.StreamID}}/edit" class="hover-show button pos-absolute-top-right text-xs">Edit</button>
 								<input type="hidden" name="keys" value="{{.StreamID}}">
 							{{- end -}}
