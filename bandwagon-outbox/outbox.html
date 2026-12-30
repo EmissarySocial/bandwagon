@@ -61,7 +61,7 @@
 			<!-- Band Name -->
 			<div class="padding md:flex-row flex-align-center margin-top">
 				<div class="md:flex-align-self-start margin-horizontal-auto align-center">
-					<img id="profile-icon" src="{{.IconURL}}" class="circle width-60% sm:width:40% md:width-96" aria-hidden="true">
+					<img id="profile-icon" src="{{.IconURL}}" alt="" class="circle width-60% sm:width:40% md:width-96" aria-hidden="true">
 				</div>
 				<div class="flex-grow">
 					<h1 id="profile-name" class="margin-none align-center md:align-left">{{.DisplayName}}</h1>
@@ -176,7 +176,7 @@
 								<div class="rounded card hover-trigger hover-swell">
 									<a href="/{{.StreamID}}" hx-boost="true" hx-swap="transition:true" class="text-plain text-nocolor flex-column block">
 										
-										<img src="{{.IconURL}}" class="rounded-top square width-100% block object-fit-cover" aria-hidden="true">
+										<img src="{{.IconURL}}" alt="" class="rounded-top square width-100% block object-fit-cover" aria-hidden="true">
 										<div class="padding text-plain">
 											<div class="bold link">{{.Label}}</div>
 											<div class="text-gray">

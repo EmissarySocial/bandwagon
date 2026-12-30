@@ -28,6 +28,7 @@
 		embed: {
 			roles: ["anonymous"]
 			steps: [
+				{do:"set-frame-policy", allow:"all"}
 				{do:"view-html", as-full-page:true}
 			]
 		}

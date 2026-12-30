@@ -82,6 +82,7 @@
 	}
 
 	tagPaths: ["data.tags"]
+	tagUrl: "/events?q="
 
 	actions: {
 		create: {

@@ -12,7 +12,7 @@
 
 		<div class="flex-row flex-align-center margin-top margin-bottom-xl">
 			<a href="/@{{.Username}}" hx-boost="true" class="flex-row flex-align-center">
-				<img src="{{.IconURL}}" class="circle width-32" aria-hidden="true">
+				<img src="{{.IconURL}}" alt="" class="circle width-32" aria-hidden="true">
 				<span class="text-lg margin-none">{{.DisplayName}}</span>
 			</a>
 			<span class="text-lg bold margin-none">&middot; {{$label}}</span>
@@ -41,7 +41,7 @@
 					{{- if or .IsPublished $isMyself -}}
 						<a href="/{{.StreamID}}" hx-boost="true" hx-swap="transition:true" class="text-plain text-nocolor turboclick pos-relative hover-trigger hover-swell">
 							<div class="rounded card">
-								<img src="{{.IconURL}}" class="rounded-top square width-100% block" style="object-fit:cover">
+								<img src="{{.IconURL}}" alt="" class="rounded-top square width-100% block" style="object-fit:cover">
 								<div class="block padding">
 									<div class="bold">{{.Label}}</div>
 									<div>{{.Data.year}}</div>

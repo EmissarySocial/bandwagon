@@ -16,7 +16,7 @@
 
 <div class="text-xs">
 	<label for="licenses" class="text-gray">LICENSE</label>
-	<select id="licenses" name="tags" form="search-form" script='install select(value:"{{$tags}}", prefix:"LIC:", options:{{$licenses | json}}) on change send submit to #search-form'>
+	<select id="licenses" name="tags" form="search-form" data-value="{{$tags}}" data-prefix="LIC:" data-options="{{$licenses | json}}" script="install select() on change send submit to #search-form">
 		<option value="">(All)</option>
 	</select>
 </div>
